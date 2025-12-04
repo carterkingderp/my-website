@@ -1,0 +1,102 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carter Nguyen</title>
+    <style>
+        body {
+            font-family: Georgia, serif; 
+            text-align: center;
+            margin: 0;
+            padding: 0; 
+            background-color: #f7f7f7; 
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        header h1 {
+            font-style: italic;
+            font-size: 3em;
+            margin-bottom: 30px; 
+            letter-spacing: 2px;
+        }
+        .profile-image {
+            width: 100%; 
+            height: auto;
+            border: 1px solid #000; 
+            display: block;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+        .time-display {
+            font-style: italic;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        .nav-links a {
+            color: #333;
+            text-decoration: none; 
+            margin: 0 5px;
+            font-size: 0.8em;
+        }
+        .nav-links a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CARTER NGUYEN</h1>
+    </header>
+
+    <main>
+        <div>
+            <img src="profile.jpg" alt="Picture of CSU Bakersfield" class="profile-image">
+        </div>
+    </main>
+
+    <footer>
+        <div class="time-display">
+            TIME IN BAKERSFIELD - <span id="bakersfield-time">Loading...</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">about</a> // <a href="#">faq</a> // <a href="#">blog</a> // <a href="#">resume</a> // <a href="#">contact</a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', function() {
+            function updateClock() {
+                var now = new Date();
+                var options = {
+                    timeZone: 'America/Los_Angeles', 
+                    hour: '2-digit', 
+                    minute: '2-digit', 
+                    second: '2-digit', 
+                    hour12: true, 
+                    timeZoneName: 'short'
+                };
+                
+                // The underscore in Los_Angeles fixes the crash on Mac
+                var timeString = now.toLocaleTimeString('en-US', options);
+                
+                var el = document.getElementById('bakersfield-time');
+                if (el) {
+                    el.innerText = timeString;
+                }
+            }
+
+            setInterval(updateClock, 1000);
+            updateClock();
+        });
+    </script>
+</body>
+</html>
